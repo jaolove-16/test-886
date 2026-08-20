@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JAOLOVE.STUDIO16</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,300;0,400;0,600;0,800;1,300;1,400;1,600;1,800&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Kanit', sans-serif;
+    }
+
+    body {
+      background-color: #fdf6e3;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* Container จำลองหน้าจอมือถือ */
+    .app-container {
+      width: 100%;
+      max-width: 430px;
+      background-color: #faf3dd;
+      min-height: 100vh;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Header */
+    header {
+      background-color: #b82219;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 15px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-add-header {
+      width: 38px;
+      height: 38px;
+      background-color: #c0ca55;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      transition: transform 0.2s;
+    }
+
+    .btn-add-header:active {
+      transform: scale(0.95);
+    }
+
+    .btn-add-header img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .site-title {
+      color: white;
+      font-size: 1.25rem;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: 0.5px;
+    }
+
+    .menu-icon {
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* Main Content */
+    main {
+      padding: 20px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+    }
+
+    /* Polaroid Frame */
+    .polaroid-card {
+      background-color: white;
+      width: 100%;
+      padding: 15px 15px 20px 15px;
+      border-radius: 4px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .photo-area {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background-color: #c0ca55;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .photo-area img.profile-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .photo-placeholder-text {
+      color: white;
+      font-size: 1.3rem;
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    .photo-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      background-color: #5a9bd4;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .photo-badge:active {
+      transform: scale(0.9);
+    }
+
+    .polaroid-footer {
+      text-align: right;
+      margin-top: 15px;
+      line-height: 1.1;
+    }
+
+    .username {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #5c1d18;
+      font-style: italic;
+    }
+
+    .date-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #b82219;
+    }
+
+    /* Notice Box */
+    .notice-box {
+      width: 100%;
+      border: 2px dashed #a53027;
+      border-radius: 22px;
+      padding: 16px;
+      background-color: transparent;
+      position: relative;
+    }
+
+    .notice-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .badge-important {
+      background-color: #5d81b4;
+      color: white;
+      padding: 6px 20px;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-add-mini {
+      width: 32px;
+      height: 32px;
+      background-color: #c0ca55;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .btn-add-mini:active {
+      transform: scale(0.9);
+    }
+
+    .notice-text {
+      color: #5c1d18;
+      font-size: 0.8rem;
+      text-align: center;
+      line-height: 1.45;
+      font-weight: 400;
+      font-style: italic;
+      white-space: pre-line;
+    }
+
+    /* --- Rating Card --- */
+    .rating-card {
+      width: 100%;
+      background-color: #5d81b4;
+      border-radius: 28px;
+      padding: 22px 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .rating-title {
+      color: white;
+      font-size: 1.25rem;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: 0.5px;
+    }
+
+    .stars-group {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .star-icon {
+      font-size: 2.3rem;
+      cursor: pointer;
+      color: #ffffff;
+      -webkit-text-stroke: 2.2px #a53027;
+      transition: color 0.15s ease, transform 0.1s ease;
+    }
+
+    .star-icon.active {
+      color: #ffda44;
+    }
+
+    .star-icon:active {
+      transform: scale(1.15);
+    }
+
+    .btn-next-rating {
+      background-color: #c0ca55;
+      color: #5c1d18;
+      border: 2px solid white;
+      border-radius: 20px;
+      padding: 6px 45px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      font-style: italic;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.1s;
+    }
+
+    .btn-next-rating:active {
+      transform: scale(0.95);
+    }
+
+    /* Stats Grid */
+    .stats-container {
+      display: flex;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .stat-card {
+      flex: 1;
+      padding: 18px 10px 14px 10px;
+      border-radius: 22px;
+      text-align: center;
+    }
+
+    .stat-card.green {
+      background-color: #c0ca55;
+      color: #5c1d18;
+    }
+
+    .stat-card.red {
+      background-color: #b82219;
+      color: #ffffff;
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 800;
+      font-style: italic;
+      line-height: 0.9;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-style: italic;
+    }
+
+    /* --- Custom Modal Style --- */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .custom-modal {
+      width: 100%;
+      max-width: 390px;
+      background-color: #fdf6e3;
+      border: 4px solid #5d81b4;
+      border-radius: 35px;
+      padding: 18px 20px 22px 20px;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      color: #5c1d18;
+      font-size: 0.95rem;
+      font-weight: 800;
+      font-style: italic;
+    }
+
+    .btn-close-modal {
+      width: 26px;
+      height: 26px;
+      background-color: #63332a;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+    }
+
+    .modal-input-box {
+      width: 100%;
+      border: 2px solid #a53027;
+      border-radius: 25px;
+      background-color: white;
+      display: flex;
+      align-items: center;
+      padding: 4px 6px 4px 15px;
+    }
+
+    .modal-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 0.85rem;
+      color: #5c1d18;
+      font-style: italic;
+    }
+
+    .btn-save-modal {
+      background-color: #c0ca55;
+      color: #5c1d18;
+      border: none;
+      border-radius: 18px;
+      padding: 6px 18px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      font-style: italic;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .btn-save-modal:active {
+      transform: scale(0.95);
+    }
+
+    /* Modal แก้ไขโน๊ต */
+    .notice-modal-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .notice-textarea-container {
+      width: 100%;
+      border: 2px solid #a53027;
+      border-radius: 25px;
+      background-color: white;
+      padding: 12px 15px;
+    }
+
+    .notice-textarea {
+      width: 100%;
+      height: 120px;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 0.85rem;
+      color: #5c1d18;
+      font-style: italic;
+      resize: none;
+      line-height: 1.45;
+    }
+
+    .btn-save-notice {
+      background-color: #c0ca55;
+      color: #5c1d18;
+      border: none;
+      border-radius: 20px;
+      padding: 8px 36px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      font-style: italic;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .btn-save-notice:active {
+      transform: scale(0.95);
+    }
+
+    /* --- Review Form Modal --- */
+    .review-modal-card {
+      width: 100%;
+      max-width: 390px;
+      background-color: #fdf6e3;
+      border: 2px dashed #b82219;
+      border-radius: 35px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .review-modal-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .review-modal-title .yellow-text {
+      color: #c0ca55;
+    }
+
+    .review-modal-title .blue-text {
+      color: #5d81b4;
+    }
+
+    .review-field-group {
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    .review-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      font-style: italic;
+      color: #5c1d18;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .review-label span {
+      color: #c0ca55;
+    }
+
+    .review-input-red {
+      width: 100%;
+      border: 2px solid #b82219;
+      border-radius: 20px;
+      background-color: white;
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      color: #5c1d18;
+      font-style: italic;
+      outline: none;
+    }
+
+    .review-input-red::placeholder,
+    .review-textarea-green::placeholder {
+      color: #cccccc;
+    }
+
+    .review-textarea-green {
+      width: 100%;
+      height: 110px;
+      border: 2px solid #c0ca55;
+      border-radius: 20px;
+      background-color: white;
+      padding: 12px 16px;
+      font-size: 0.85rem;
+      color: #5c1d18;
+      font-style: italic;
+      outline: none;
+      resize: none;
+    }
+
+    /* Image Upload Box */
+    .upload-box {
+      width: 125px;
+      height: 125px;
+      border: 2px solid #5d81b4;
+      border-radius: 22px;
+      background-color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.1s;
+    }
+
+    .upload-box:active {
+      transform: scale(0.97);
+    }
+
+    .upload-box img.preview-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .upload-box-icon {
+      font-size: 2.8rem;
+      color: #cccccc;
+    }
+
+    .btn-submit-review {
+      background-color: #b82219;
+      color: white;
+      border: none;
+      border-radius: 22px;
+      padding: 8px 42px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      font-style: italic;
+      cursor: pointer;
+      margin-top: 10px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+      transition: transform 0.1s;
+    }
+
+    .btn-submit-review:active {
+      transform: scale(0.95);
+    }
+
+    .btn-close-review {
+      position: absolute;
+      top: 15px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      color: #5c1d18;
+      cursor: pointer;
+    }
+
+    /* --- Thank You Modal --- */
+    .thankyou-card {
+      width: 100%;
+      max-width: 380px;
+      background-color: white;
+      border: 3.5px solid #6b8db9;
+      border-radius: 35px;
+      padding: 40px 20px 30px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .thankyou-heart-circle {
+      width: 85px;
+      height: 85px;
+      background-color: #bd2316;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .thankyou-heart-circle i {
+      color: white;
+      font-size: 42px;
+    }
+
+    .thankyou-text {
+      color: #5c1d18;
+      font-size: 1.35rem;
+      font-weight: 800;
+      font-style: italic;
+      text-align: center;
+      letter-spacing: 0.2px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header>
+      <div class="header-left">
+        <div class="btn-add-header" id="headerPlusBtn" onclick="openDriveModal('header')">
+          <i class="fa-solid fa-plus" id="plusIcon"></i>
+          <img id="headerImage" src="" style="display: none;" alt="Header Profile">
+        </div>
+        <div class="site-title">JAOLOVE.STUDIO16</div>
+      </div>
+      <div class="menu-icon">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main>
+      <!-- Polaroid Photo Card -->
+      <div class="polaroid-card">
+        <div class="photo-area" id="photoArea" onclick="toggleBadgeVisibility()">
+          <span class="photo-placeholder-text" id="placeholderText">เพิ่มรูปโปรไฟล์</span>
+          <img id="profileImage" class="profile-img" src="" style="display: none;" alt="Profile Picture">
+          
+          <div class="photo-badge" id="photoBadge" onclick="event.stopPropagation(); openDriveModal('profile')">
+            <i class="fa-regular fa-image"></i>
+          </div>
+        </div>
+        <div class="polaroid-footer">
+          <div class="username">@jaoriche</div>
+          <div class="date-tag">16/02/2000</div>
+        </div>
+      </div>
+
+      <!-- Notice Box -->
+      <div class="notice-box">
+        <div class="notice-header">
+          <span class="badge-important" id="noticeBadgeText">สำคัญโปรดอ่าน!!</span>
+          <div class="btn-add-mini" onclick="openNoticeModal()"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <p class="notice-text" id="noticeContentText">เนื่องจากทางร้านมีปัญหาเรื่องการเก็บเครดิตใน Facebook
+จึงขอสงวนเก็บเครดิตใหม่ภายในเว็บที่ทำขึ้นมาอันนี้นะคะ
+เค้าของรบกวนเวลาเล็กน้อยในการให้คะแนนจากดาวด้านล่าง
+เพื่อเป็นกำลังใจในการเก็บเครดิตใหม่ทีน้าค้าบ</p>
+      </div>
+
+      <!-- Rating Card (การ์ดให้คะแนนดาว) -->
+      <div class="rating-card">
+        <div class="rating-title">คะแนนความพึงพอใจ 1 ถึง 5</div>
+        <div class="stars-group" id="starsGroup">
+          <i class="fa-solid fa-star star-icon" onclick="setRating(1)"></i>
+          <i class="fa-solid fa-star star-icon" onclick="setRating(2)"></i>
+          <i class="fa-solid fa-star star-icon" onclick="setRating(3)"></i>
+          <i class="fa-solid fa-star star-icon" onclick="setRating(4)"></i>
+          <i class="fa-solid fa-star star-icon" onclick="setRating(5)"></i>
+        </div>
+        <button class="btn-next-rating" onclick="goToReviewModal()">Next</button>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-container">
+        <div class="stat-card green">
+          <div class="stat-number" id="totalReviewsCount">0</div>
+          <div class="stat-label">จำนวนรีวิวรวม</div>
+        </div>
+        <div class="stat-card red">
+          <div class="stat-number" id="averageRatingCount">0</div>
+          <div class="stat-label">เฉลี่ยคะแนนดาว</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal ลิงก์รูปภาพ Google Drive -->
+  <div class="modal-overlay" id="driveModal">
+    <div class="custom-modal">
+      <div class="modal-header">
+        <span class="modal-title">วางลิงก์รูปภาพหรือไฟล์ Google Drive</span>
+        <button class="btn-close-modal" onclick="closeDriveModal()">X</button>
+      </div>
+      <div class="modal-input-box">
+        <input type="text" class="modal-input" id="driveUrlInput" placeholder="">
+        <button class="btn-save-modal" onclick="saveDriveUrl()">บันทึก</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal แก้ไขรายละเอียดของโน๊ต -->
+  <div class="modal-overlay" id="noticeModal">
+    <div class="custom-modal">
+      <div class="modal-header">
+        <span class="modal-title">จุดแก้ไขรายละเอียดของโน๊ต</span>
+        <button class="btn-close-modal" onclick="closeNoticeModal()">X</button>
+      </div>
+      <div class="notice-modal-box">
+        <div class="notice-textarea-container">
+          <textarea class="notice-textarea" id="noticeInputText" placeholder="พิมพ์ข้อความรายละเอียดที่นี่..."></textarea>
+        </div>
+        <button class="btn-save-notice" onclick="saveNoticeText()">บันทึก</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal รีวิวความพึงพอใจ -->
+  <div class="modal-overlay" id="reviewFormModal">
+    <div class="review-modal-card">
+      <button class="btn-close-review" onclick="closeReviewModal()"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div class="review-modal-title">
+        <span class="yellow-text">รีวิว</span><span class="blue-text">ความพึงพอใจ</span>
+      </div>
+
+      <div class="review-field-group">
+        <label class="review-label"><span>*</span> ชื่อคนน่ารัก (ใช้นามแฝงได้)</label>
+        <input type="text" class="review-input-red" id="reviewerName" placeholder="พิมพ์ชื่อคนน่ารักตรงนี้...">
+      </div>
+
+      <div class="review-field-group">
+        <label class="review-label"><span>*</span> ความประทับใจจากคนน่ารัก</label>
+        <textarea class="review-textarea-green" id="reviewerComment" placeholder="บอกเล่าความประทับใจหรือความพึงพอใจสั้นๆ..."></textarea>
+      </div>
+
+      <div class="review-field-group" style="margin-bottom: 20px;">
+        <label class="review-label"><span>*</span> รูปโปรไฟล์คนน่ารัก (ไม่บังคับใส่)</label>
+        
+        <div class="upload-box" onclick="triggerFileInput()">
+          <i class="fa-regular fa-image upload-box-icon" id="uploadPlaceholderIcon"></i>
+          <img id="reviewImagePreview" class="preview-img" src="" style="display: none;" alt="Preview Profile">
+        </div>
+        
+        <input type="file" id="localFileInput" accept="image/*" style="display: none;" onchange="handleFileSelect(event)">
+      </div>
+
+      <button class="btn-submit-review" onclick="submitFinalReview()">ส่งรีวิว</button>
+    </div>
+  </div>
+
+  <!-- Modal ขอบคุณสำหรับรีวิว -->
+  <div class="modal-overlay" id="thankYouModal">
+    <div class="thankyou-card">
+      <div class="thankyou-heart-circle">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+      <div class="thankyou-text">ขอบคุณสำหรับรีวิวความพึงพอใจงับ</div>
+    </div>
+  </div>
+
+  <!-- นำเข้าไฟล์ JavaScript -->
+  <script src="script.js"></scrip// Elements Reference
+const plusIcon = document.getElementById('plusIcon');
+const headerImage = document.getElementById('headerImage');
+const profileImage = document.getElementById('profileImage');
+const placeholderText = document.getElementById('placeholderText');
+const photoBadge = document.getElementById('photoBadge');
+
+const noticeBadgeText = document.getElementById('noticeBadgeText');
+const noticeContentText = document.getElementById('noticeContentText');
+
+const totalReviewsCount = document.getElementById('totalReviewsCount');
+const averageRatingCount = document.getElementById('averageRatingCount');
+
+// Modals & Inputs
+const driveModal = document.getElementById('driveModal');
+const driveUrlInput = document.getElementById('driveUrlInput');
+const noticeModal = document.getElementById('noticeModal');
+const noticeInputText = document.getElementById('noticeInputText');
+
+const reviewFormModal = document.getElementById('reviewFormModal');
+const reviewerName = document.getElementById('reviewerName');
+const reviewerComment = document.getElementById('reviewerComment');
+const localFileInput = document.getElementById('localFileInput');
+const reviewImagePreview = document.getElementById('reviewImagePreview');
+const uploadPlaceholderIcon = document.getElementById('uploadPlaceholderIcon');
+
+const thankYouModal = document.getElementById('thankYouModal');
+
+let currentTarget = null;
+let selectedRating = 0; 
+let uploadedBase64Image = ""; // เก็บ String รูปภาพ Base64
+
+// Load State
+window.addEventListener('DOMContentLoaded', () => {
+  const savedHeaderImg = localStorage.getItem('header_drive_img');
+  if (savedHeaderImg) displayHeaderImage(savedHeaderImg);
+
+  const savedProfileImg = localStorage.getItem('profile_drive_img');
+  if (savedProfileImg) {
+    displayProfileImage(savedProfileImg);
+    photoBadge.style.display = 'none';
+  }
+
+  const savedContentText = localStorage.getItem('notice_content_text');
+  if (savedContentText) noticeContentText.innerText = savedContentText;
+
+  updateStats();
+});
+
+// --- ระบบดาว ---
+function setRating(rating) {
+  selectedRating = rating;
+  const stars = document.querySelectorAll('#starsGroup .star-icon');
+  stars.forEach((star, index) => {
+    if (index < rating) {
+      star.classList.add('active');
+    } else {
+      star.classList.remove('active');
+    }
+  });
+}
+
+function goToReviewModal() {
+  if (selectedRating === 0) {
+    alert('กรุณาเลือกคะแนนดาวก่อนกด Next น้าค้าบ ⭐');
+    return;
+  }
+  openReviewModal();
+}
+
+// --- Modal รีวิวความพึงพอใจ ---
+function openReviewModal() {
+  // รีเซ็ตฟอร์ม
+  reviewerName.value = '';
+  reviewerComment.value = '';
+  uploadedBase64Image = '';
+  reviewImagePreview.src = '';
+  reviewImagePreview.style.display = 'none';
+  uploadPlaceholderIcon.style.display = 'block';
+  localFileInput.value = '';
+
+  reviewFormModal.classList.add('active');
+}
+
+function closeReviewModal() {
+  reviewFormModal.classList.remove('active');
+}
+
+function triggerFileInput() {
+  localFileInput.click();
+}
+
+function handleFileSelect(event) {
+  const file = event.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      uploadedBase64Image = e.target.result;
+      reviewImagePreview.src = uploadedBase64Image;
+      reviewImagePreview.style.display = 'block';
+      uploadPlaceholderIcon.style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  }
+}
+
+function submitFinalReview() {
+  const name = reviewerName.value.trim();
+  const comment = reviewerComment.value.trim();
+
+  if (!name) {
+    alert('กรุณากรอกชื่อคนน่ารักด้วยน้าค้าบ');
+    return;
+  }
+
+  // ดึงรีวิวเดิมและบันทึกรีวิวใหม่
+  const reviews = JSON.parse(localStorage.getItem('app_reviews') || '[]');
+  reviews.push({
+    rating: selectedRating,
+    name: name,
+    comment: comment,
+    profileImg: uploadedBase64Image,
+    timestamp: new Date().getTime()
+  });
+  localStorage.setItem('app_reviews', JSON.stringify(reviews));
+
+  // รีเซ็ตดาว อัปเดตสถิติ และปิดโมดัลฟอร์ม
+  setRating(0);
+  updateStats();
+  closeReviewModal();
+
+  // แสดงป๊อปอัปขอบคุณ 1.5 วินาที
+  showThankYouPopup();
+}
+
+function showThankYouPopup() {
+  thankYouModal.classList.add('active');
+  setTimeout(() => {
+    thankYouModal.classList.remove('active');
+  }, 1500); // 1.5 วินาที (1500ms)
+}
+
+// --- Modal Google Drive ---
+function openDriveModal(target) {
+  currentTarget = target;
+  driveUrlInput.value = '';
+  driveModal.classList.add('active');
+  driveUrlInput.focus();
+}
+
+function closeDriveModal() {
+  driveModal.classList.remove('active');
+  currentTarget = null;
+}
+
+function saveDriveUrl() {
+  const inputUrl = driveUrlInput.value.trim();
+  if (inputUrl !== "") {
+    const directImageUrl = parseDriveUrl(inputUrl);
+    
+    if (currentTarget === 'header') {
+      localStorage.setItem('header_drive_img', directImageUrl);
+      displayHeaderImage(directImageUrl);
+    } else if (currentTarget === 'profile') {
+      localStorage.setItem('profile_drive_img', directImageUrl);
+      displayProfileImage(directImageUrl);
+      photoBadge.style.display = 'none';
+    }
+  }
+  closeDriveModal();
+}
+
+// --- Modal Notice ---
+function openNoticeModal() {
+  noticeInputText.value = noticeContentText.innerText;
+  noticeModal.classList.add('active');
+  noticeInputText.focus();
+}
+
+function closeNoticeModal() {
+  noticeModal.classList.remove('active');
+}
+
+function saveNoticeText() {
+  const newContent = noticeInputText.value.trim();
+  if (newContent !== "") {
+    noticeContentText.innerText = newContent;
+    localStorage.setItem('notice_content_text', newContent);
+  }
+  closeNoticeModal();
+}
+
+// --- Helper Functions ---
+function parseDriveUrl(url) {
+  if (!url) return null;
+  let fileId = null;
+  const match1 = url.match(/\/d\/([a-zA-Za-z0-9_-]+)/);
+  const match2 = url.match(/id=([a-zA-Za-z0-9_-]+)/);
+
+  if (match1) fileId = match1[1];
+  else if (match2) fileId = match2[1];
+
+  if (fileId) {
+    return `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`;
+  }
+  return url;
+}
+
+function displayHeaderImage(src) {
+  headerImage.src = src;
+  headerImage.style.display = 'block';
+  plusIcon.style.display = 'none';
+}
+
+function displayProfileImage(src) {
+  profileImage.src = src;
+  profileImage.style.display = 'block';
+  placeholderText.style.display = 'none';
+}
+
+function toggleBadgeVisibility() {
+  if (profileImage.style.display === 'block') {
+    photoBadge.style.display = (photoBadge.style.display === 'none') ? 'flex' : 'none';
+  }
+}
+
+function updateStats() {
+  const reviews = JSON.parse(localStorage.getItem('app_reviews') || '[]');
+  totalReviewsCount.innerText = reviews.length;
+
+  if (reviews.length > 0) {
+    const totalRating = reviews.reduce((acc, curr) => acc + Number(curr.rating || 0), 0);
+    const avg = (totalRating / reviews.length).toFixed(1);
+    averageRatingCount.innerText = avg;
+  } else {
+    averageRatingCount.innerText = '0';
+  }
+                                                }
+    
